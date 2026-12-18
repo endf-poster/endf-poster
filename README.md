@@ -1,5 +1,7 @@
 # ENDF-6 Format Posters
 
+A collection of posters describing the ENDF-6 format and all File (MF) types supported under this format.
+
 ## Contents
 
 - `1 Overview poster/`   How an ENDF file is organized, 72 x 48 in (SVG, PDF, 150 dpi PNG)
