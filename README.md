@@ -1,8 +1,7 @@
-ENDF-6 format posters
-=====================
+# ENDF-6 Format Posters
 
-Contents
---------
+## Contents
+
 - `1 Overview poster/`   How an ENDF file is organized, 72 x 48 in (SVG, PDF, 150 dpi PNG)
 - `2 TAB1 chart/`        TAB1 interpolation-regions chart (SVG, PDF, PNG)
 - `3 MF posters/`        One 72 x 48 in poster per file type (26 posters: MF 1-10, 12-15, 23,
@@ -19,8 +18,10 @@ embed the fonts so they display correctly in web browsers.
 
 For plotting, use the PDF files (vector, 72 x 48 in page size).
 
-License
--------
+![](1%20Overview%20poster/ENDF-6%20poster%2072x48in%20preview.png)
+
+## License
+
 The posters and chart (all SVG, PDF and PNG files in folders 1-3) are dedicated to the
 public domain under CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/
@@ -30,8 +31,8 @@ The fonts are NOT covered by CC0. IBM Plex and the KaTeX fonts are licensed unde
 Open Font License 1.1 (see Fonts/OFL-LICENSE.txt and Fonts/KaTeX/OFL-LICENSE.txt). This also applies to the font data embedded in the SVG and
 PDF files.
 
-Source
-------
+## Source
+
 Content is based on the ENDF-6 Formats Manual, CSEWG Document ENDF-102 (2023), report
 BNL-224854-2023-INRE, National Nuclear Data Center. Record layouts follow the manual;
 descriptions are condensed. The manual is the normative reference.
