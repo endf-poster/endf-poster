@@ -9,9 +9,11 @@ types (MF) described in the 2023 ENDF-6 Formats Manual.
 *The overview poster. Click the image for the print-ready PDF.*
 
 > [!CAUTION]
-> All posters were generated with Claude AI and are being reviewed for accuracy. If you find a mistake,
-> please [open an issue](https://github.com/endf-poster/endf-poster/issues) so it can be fixed. The
-> manual is the normative reference.
+> All posters were generated with Claude AI and are being reviewed for accuracy
+> by slow, inefficient, and soon to be obsolete meatbags. If you find a
+> mistake, please [open an
+> issue](https://github.com/endf-poster/endf-poster/issues) so it can be fixed.
+> The manual is the normative reference.
 
 ## Downloads
 
