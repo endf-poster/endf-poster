@@ -1,0 +1,58 @@
+SPEC = dict(
+mf=15, family="ph", chapter="15", pages="214–216",
+title="Continuous photon energy spectra",
+purpose="Normalized energy distributions f(E<sub>γ</sub>←E) of the photon continuum of each reaction in Files 12 and 13, as a weighted sum of tabulated partial distributions. Structured like File 5.",
+chips=[("Per MT", "one continuum, NC partials"), ("Units", "eV⁻¹, normalized to 1"), ("Law", "LF=1 tabulated only"), ("Pairs with", "File 12 or 13 subsection NK"), ("Range", "same as Files 12/13"), ("Analogue", "File 5")],
+blocks=[
+("text", "What File 15 holds", [
+ "Continuous energy distributions of secondary photons as normalized probability distributions. Every photon continuum in Files 12 and 13 needs one here, over the same incident-energy range. Sections in increasing MT.",
+ "Only one continuum is allowed per MT, so the index k of Files 12/13 is dropped: the continuum is the NK-th (last) subsection there.",
+]),
+("formula", "Definitions (eq. 15.1)", [
+ ("Normalization", "∫<sub>0</sub><sup>Eγmax</sup> f(E<sub>γ</sub>←E) dE<sub>γ</sub> = 1; E<sub>γ</sub><sup>max</sup> depends on E and the nuclei involved"),
+ ("Partial distributions", "f(E<sub>γ</sub>←E) = Σ<sub>j=1</sub><sup>NC</sup> p<sub>j</sub>(E) g<sub>j</sub>(E<sub>γ</sub>←E)  (eV<sup>−1</sup>)"),
+ ("Conditions", "∫ g<sub>j</sub> dE<sub>γ</sub> = 1 for each j;  Σ<sub>j</sub> p<sub>j</sub>(E) = 1"),
+ ("Absolute spectrum", "σ<sup>γ</sup>(E<sub>γ</sub>←E) = σ<sup>γ</sup>(E) f(E<sub>γ</sub>←E)  (b/eV); σ<sup>γ</sup>(E) from File 13, or Files 2 + 3 + 12"),
+ ("Only active law", "g<sub>j</sub>(E<sub>γ</sub>←E) = g(E<sub>γ</sub>←E), an arbitrary tabulated function (LF=1); future laws (e.g. a fission γ spectrum) would parallel File 5's LF 5, 7, 9, 11"),
+]),
+("defs", "Quantities", [
+ ("NC", "number of partial distributions"),
+ ("gj(Eγ←E)", "j-th normalized partial distribution (eV<sup>−1</sup>)"),
+ ("pj(E)", "weight of partial distribution j"),
+ ("LF", "distribution law; only LF=1 (tabulated) is defined"),
+ ("NE", "incident energies with a tabulated g (limit: Appendix G)"),
+ ("NR, NP", "interpolation ranges and points; photon-point limit in Appendix G"),
+]),
+("struct", "Section and LF=1 subsection", "", [
+ "[MAT, 15, MT/ ZA, AWR, 0, 0, NC, 0]HEAD",
+ "  <subsection for j=1> … <subsection for j=NC>",
+ "[MAT, 15, 0/ 0.0, 0.0, 0, 0, 0, 0]SEND",
+ "## subsection, LF=1",
+ "[MAT, 15, MT/ 0.0, 0.0, 0, LF, NR, NP/ Eint/ pj(E)]TAB1",
+ "[MAT, 15, MT/ 0.0, 0.0, 0, 0, NR, NE/ Eint]TAB2",
+ "  [MAT, 15, MT/ 0.0, E1, 0, 0, NR, NP/ Eγint/ g(Eγ←E1)]TAB1",
+ "  [MAT, 15, MT/ 0.0, E2, 0, 0, NR, NP/ Eγint/ g(Eγ←E2)]TAB1",
+ "  … one TAB1 per incident energy, up to ENE …",
+]),
+("olist", "Procedures (§15.2–15.3)", [
+ "Photon energies in increasing order within a subsection; g-tables in increasing incident energy.",
+ "Normalize each g(E<sub>γ</sub>←E<sub>i</sub>) to unity within four significant figures.",
+ "Interpolate p<sub>j</sub>(E) linear-linear or log-linear (INT 1, 2 or 3) to preserve probabilities; likewise for g with respect to E.",
+ "With histogram interpolation (INT=1) use photon-energy bands of 0.25–0.5 MeV.",
+ "The incident mesh should be a subset of the File 12 y<sub>NK</sub>(E) or File 13 σ<sub>NK</sub><sup>γ</sup>(E) mesh, over an identical range; p<sub>j</sub> and g may use different meshes spanning the same range.",
+ "For an MT in both File 12 and File 13, the LF=1 continuum may appear in only one of them, so File 15 maps uniquely to one multiplicity or cross section.",
+ "Use minimal data, but not too coarse an incident mesh: an interpolated spectrum keeps non-zero values up to the higher of its neighbours' maximum energies.",
+ "Point limits for p<sub>j</sub>(E), for g in incident energy and in photon energy: Appendix G. Other procedures follow File 5 (tabulated distributions).",
+]),
+("table", "How a photon continuum is assembled", ["Piece", "File", "Content"], [
+ ["Yield", "12 (LO=1), subsection NK", "y<sub>NK</sub>(E), with σ(E) from Files 2/3"],
+ ["or cross section", "13, subsection NK", "σ<sub>NK</sub><sup>γ</sup>(E) in barns"],
+ ["Energy spectrum", "15", "f(E<sub>γ</sub>←E) = Σ p<sub>j</sub> g<sub>j</sub>"],
+ ["Angular distribution", "14", "p(µ,E), continuum subsection last, EG = 0.0"],
+ ["Alternative", "6", "correlated energy-angle, when separability fails"],
+]),
+("text", "Delayed fission photons", [
+ "For MF1/MT460 with LO=2, the energy spectrum f<sub>i</sub>(E←E<sub>γ</sub>) of each precursor family is given in File 15 (multiplicities in File 12, decay constants in File 1); families must match in number and order across Files 1, 12 and 15. The prompt fission photon spectrum (MT=18) must agree with multiplicity-dependent File 6 data when both are given.",
+]),
+],
+)

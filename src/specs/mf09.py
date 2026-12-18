@@ -1,0 +1,56 @@
+SPEC = dict(
+mf=9, family="spec", chapter="9", pages="189–191",
+title="Multiplicities for production of radioactive nuclides",
+purpose="Energy-dependent multiplicities Y(E): the fraction of a File 3 cross section that produces a given final state (LFS) of the radioactive product. File 3 × File 9 rebuilds activation and isomer-production cross sections.",
+chips=[("Sections", "one per MT, ascending"), ("Subsections", "one per final state LFS"), ("Record", "one TAB1 per LFS"), ("Called for by", "File 8, LMF=9"), ("Only for", "single-nuclide evaluations"), ("Covariances", "File 39")],
+blocks=[
+("text", "What File 9 holds", [
+ "Activation cross sections for metastable (and other) states are reconstructed from the File 3 cross section and the multiplicity in File 9. The multiplicity is the fraction of the File 3 cross section that produces the state LFS of the daughter nucleus.",
+ "Multiplicities are energy–multiplicity pairs versus the laboratory incident energy E (eV), with an interpolation scheme between each point and the next.",
+ "One section per reaction MT in increasing order; within a section, one subsection per final state LFS. File 9 is allowed only for evaluations of single nuclides.",
+]),
+("struct", "Section and subsection", "Each section starts with HEAD and ends with SEND; each subsection is one TAB1.", [
+ "[MAT, 9, MT/ ZA, AWR, LIS, 0, NS, 0]HEAD",
+ "  [MAT, 9, MT/ QM, QI, IZAP, LFS, NR, NP/ Eint/ Y(E)]TAB1",
+ "  … NS subsections, one per LFS …",
+ "[MAT, 9, 0/ 0.0, 0.0, 0, 0, 0, 0]SEND",
+]),
+("defs", "Quantities", [
+ ("LIS", "level number of the target"),
+ ("LFS", "level number of the product IZAP (as in File 8): 0 ground, 1 first excited, 2 second excited, …, 98 an unspecified range of final states"),
+ ("QM", "mass-difference Q-value (eV), §3.3.2"),
+ ("QI", "reaction Q-value (eV) for this final state: for an isomer, QM minus the isomer's excitation energy; for the ground state QI = QM when no intermediate states exist"),
+ ("IZAP", "1000·Z + A of the product nucleus"),
+ ("NS", "number of final states with multiplicities for this MT"),
+ ("NR, NP", "interpolation ranges and energy points (limits: Appendix G)"),
+ ("Eint", "interpolation schemes (§0.5.2)"),
+ ("Y(E)", "multiplicity for this MT and state at incident energy E"),
+]),
+("formula", "How the pieces combine", [
+ ("Production cross section of state LFS", "σ<sub>LFS</sub>(E) = σ<sub>MT</sub>(E) [File 3] × Y<sub>LFS</sub>(E) [File 9]"),
+ ("Bound", "Y(E) ≤ 1, so σ<sub>LFS</sub> ≤ σ<sub>MT</sub>"),
+]),
+("olist", "Procedures (§9.3)", [
+ "Give multiplicities in File 9 for every reaction and state that File 8 flags with <b>LMF=9</b> in that MT's subsection.",
+ "For a reaction represented by resonance parameters in File 2, File 10 cannot be used: only File 9 multiplicities are allowed.",
+ "Cover the whole File 3 energy range of the reaction, from threshold to at least 20 MeV. Multiplicities cannot cover part of the range with File 10 cross sections covering another part.",
+ "For negative-Q reactions start at the File 3 threshold. If a subsection's QI differs from File 3's QI, give zero multiplicity up to the subsection's own threshold.",
+ "The File 3 total-cross-section mesh must include the union of all File 9 meshes for each MT; keep File 9 points to a minimum.",
+ "Multiplicities should not exceed unity, because the generated cross sections cannot exceed File 3.",
+ "Enter File 8 data for an MT only once the File 9 multiplicities (or File 10 cross sections) exist: every File 8 MT (except 454, 457, 459) flagged LMF=9 for an LFS must have matching data here.",
+]),
+("table", "Related files", ["File", "Role"], [
+ ["3", "cross section σ<sub>MT</sub>(E) that the multiplicity multiplies"],
+ ["8", "identifies radioactive products and their decay; LMF=9 points here"],
+ ["10", "alternative: explicit production cross sections per state"],
+ ["6", "alternative: product yields (LMF=6)"],
+ ["39", "covariances of File 9 multiplicities (listed in Table 4; no chapter in the 2023 manual)"],
+]),
+("table", "Choosing File 6, 9 or 10 (LMF in File 8)", ["LMF", "Production cross section"], [
+ ["3", "taken directly from File 3"],
+ ["6", "File 3 × File 6 yield"],
+ ["9", "File 3 × File 9 multiplicity"],
+ ["10", "explicit in File 10 (barns)"],
+]),
+],
+)

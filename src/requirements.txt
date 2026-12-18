@@ -1,0 +1,5 @@
+# Python packages for the poster build (Python 3.10+)
+playwright==1.63.0
+fonttools[woff]   # TTF to woff2 (brotli) and glyph-coverage checks
+pillow
+numpy

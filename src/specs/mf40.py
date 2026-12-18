@@ -1,0 +1,55 @@
+SPEC = dict(
+mf=40, family="cov", chapter="40", pages="309–313",
+title="Covariances for production of radioactive nuclei",
+purpose="Covariances of the File 10 activation cross sections, organized like File 33 with one extra level for the product's final state (LFS). Also holds covariances for sub-actinide and non-neutron-induced fission.",
+chips=[("Data in", "File 10"), ("Based on", "File 33 formats"), ("Extra index", "LFS, LFS1"), ("Levels", "section · subsection · sub- · sub-sub-"), ("Fission", "IZAP = −1 allowed"), ("Ordering", "MT, LFS, MAT1, MF1, MT1, LFS1")],
+blocks=[
+("text", "Scope (§40.1)", [
+ "Covariances of neutron activation cross sections in File 10. Built on File 33 (consult it for details) and on File 10.",
+ "Covariances for sub-actinide and non-neutron-induced fission (File 10, MT=18, IZAP = −1) may be given here.",
+]),
+("struct", "Section, subsection, sub-subsection", "Sub-sub-subsections have exactly the File 33 sub-subsection formats (NC-type with LTY, NI-type with LB).", [
+ "[MAT,40,MT/ ZA, AWR, LIS, 0, NS, 0]HEAD",
+ "  [MAT,40,MT/ QM, QI, IZAP, LFS, 0, NL]CONT  # one subsection per LFS",
+ "    [MAT,40,MT/ XMF1, XLFS1, MAT1, MT1, NC, NI]CONT  # one covariance matrix",
+ "      <NC NC-type sub-sub-subsections>",
+ "      <NI NI-type sub-sub-subsections>",
+ "    … NL sub-subsections …",
+ "  … NS subsections …",
+ "[MAT,40,MT/ 0.0, 0.0, 0, 0, 0, 0]SEND",
+]),
+("defs", "Quantities", [
+ ("LIS", "level number of the target"),
+ ("NS", "subsections, one per final state LFS"),
+ ("QM, QI", "mass-difference Q (residual ground state) and reaction Q (chapter 10)"),
+ ("IZAP", "1000Z + A of the product, or −1 for sub-actinide fission"),
+ ("LFS", "level of the product nucleus for reaction MT"),
+ ("NL", "sub-subsections (covariance matrices) in the subsection"),
+ ("XMF1, XLFS1", "MF and final state of the second cross section, in floating point"),
+ ("MAT1, MT1", "material (0 = same) and reaction of the second cross section"),
+ ("NC, NI", "NC-type and NI-type components (as in File 33)"),
+]),
+("text", "Meaning of a sub-subsection", [
+ "One covariance matrix: between σ(MAT,10,MT.LFS) and σ(MAT1,MF1,MT1[.LFS1]). Its components (sub-sub-subsections) add up to the total.",
+]),
+("olist", "Ordering (§40.4)", [
+ "Sections by increasing MT.",
+ "Subsections by increasing LFS.",
+ "Sub-subsections, identified by (MAT,MT,LFS; MAT1,MT1,MF1[.LFS1]): by MAT1 (0 = MAT, first).",
+ "Then by XMF1, with MF1 = MF entered as blank or zero so those come first.",
+ "Then by MT1; with MAT1 = MAT and MF1 = MF give only MT1 ≥ MT.",
+ "Then by LFS1; with MAT1 = MAT, MF1 = MF and MT1 = MT give only LFS1 ≥ LFS. (LFS1 = 0 means the product ground state, not LFS1 = LFS.)",
+]),
+("list", "Completeness (§40.5)", [
+ "No minimum content, but some blocks imply others.",
+ "A sub-subsection (MAT,MT,LFS; MAT1,MT1,MF1[.LFS1]) with MAT1 ≠ MAT or MF1 ≠ 10 requires: (MAT,MT,LFS; MAT,10,MT.LFS) in File 40 of MAT; (MAT1,MT1[.LFS1]; MAT1,MF1,MT1.LFS1) in File (MF1+30) of MAT1; and (MAT1,MT1[.LFS1]; MAT,10,MT.LFS) also in File (MF1+30) of MAT1.",
+ "All other procedures are those of File 33, with the extra LFS/LFS1 indexing.",
+]),
+("table", "File 33 vs File 40 nesting", ["Level", "File 33", "File 40"], [
+ ["section", "MT", "MT"],
+ ["subsection", "(MAT1, MF1, MT1)", "LFS of the product"],
+ ["next", "NC/NI sub-subsections", "(MAT1, MF1, MT1, LFS1)"],
+ ["innermost", "—", "NC/NI sub-sub-subsections"],
+]),
+],
+)

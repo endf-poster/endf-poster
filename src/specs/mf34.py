@@ -1,0 +1,56 @@
+SPEC = dict(
+mf=34, family="cov", chapter="34", pages="301–304",
+title="Covariances for angular distributions of secondary particles",
+purpose="Covariances between Legendre coefficients a<sub>L</sub>(E) and a<sub>L1</sub>(E′) of File 4 angular distributions, for one reaction or between reactions, with File 33-style energy patterns (LB 0, 1, 2, 5, 6).",
+chips=[("Data in", "File 4"), ("Represented as", "Legendre-coefficient covariances"), ("Frames", "LCT 0 · 1 LAB · 2 CM"), ("Energy patterns", "LB 0, 1, 2, 5, 6"), ("Across materials", "not provided (MAT1=0)"), ("Magnitude part", "stays in File 33")],
+blocks=[
+("text", "Scope (§34.1)", [
+ "Covariances of secondary-particle angular distributions; not every File 4 quantity needs them.",
+ "Correlations between magnitude (File 3) and shape (File 4) matter mainly when theory dominates an evaluation. They are then expressed through the a<sub>0</sub> coefficient, even though a<sub>0</sub> ≡ 1 in ENDF.",
+ "Only Legendre-coefficient covariances are used, even when File 4 has tabulated p(µ), because they are simpler.",
+ "The covariances may refer to LAB coefficients even when File 4 is in CM: transport uses LAB Legendre moments, so LAB covariances are easier to generate and use.",
+ "No components linking different materials: the MAT1 field exists but is normally zero.",
+]),
+("flags", "LTT in File 34 (redefined)", [
+ ("LTT", [("1", "Legendre-coefficient covariances versus incident energy, starting with a<sub>1</sub> or higher"), ("2", "starting with a<sub>0</sub> (redundant, kept as an alarm flag)"), ("3", "if L or L1 = 0 anywhere in the section")]),
+ ("LCT", [("0", "same frame as File 4"), ("1", "LAB"), ("2", "CM")]),
+]),
+("struct", "Section and subsection", "One subsection per MT1 ≥ MT; sub-subsections for (L, L1) in the order (1,1), (1,2), … (NL,NL1). For MT1 = MT each pair once, L1 ≥ L.", [
+ "[MAT,34,MT/ ZA, AWR, 0, LTT, 0, NMT1]HEAD",
+ "  [MAT,34,MT/ 0.0, 0.0, MAT1, MT1, NL, NL1]CONT  # MAT1=0",
+ "    [MAT,34,MT/ 0.0, 0.0, L, L1, LCT, NI]CONT",
+ "      [MAT,34,MT/ 0.0, 0.0, LS, LB, NT, NE/ {Data}]LIST",
+ "      … NI LISTs …",
+ "    … NSS sub-subsections (L, L1) …",
+ "  … NMT1 subsections …",
+ "[MAT,34,0/ 0.0, 0.0, 0, 0, 0, 0]SEND",
+]),
+("defs", "Quantities", [
+ ("NMT1", "subsections for the various MT1 ≥ MT"),
+ ("MT1", "other reaction: covariances Cov[a<sub>L</sub>(E1), a<sub>L1</sub>(E2)]"),
+ ("NL, NL1", "Legendre coefficients covered for MT and MT1 (NL the same in every subsection); first coefficient a<sub>0</sub> if LTT=3, a<sub>1</sub> if LTT=1"),
+ ("L, L1", "coefficient indices of this sub-subsection; not all need be given (the first CONT uses the smallest)"),
+ ("NI", "LIST records in the sub-subsection"),
+ ("LS", "for LB=5: 1 symmetric, 0 not"),
+ ("LB", "energy covariance pattern as in File 33: 0, 1, 2, 5, 6"),
+ ("NT", "items: 2·NE for LB 0–2; per LS for LB=5; 1 + NER·NEC for LB=6"),
+ ("Data", "LB 0–2: {E<sub>k</sub>, F<sub>k</sub>}; LB=5: {E<sub>k</sub>}{F<sub>k,k′</sub>}; LB=6: {E<sub>k</sub>}{F<sub>k,l</sub>}"),
+]),
+("formula", "Counting sub-subsections", [
+ ("Different reactions", "NSS = NL × NL1"),
+ ("Same reaction (MT1 = MT)", "NSS = NL (NL + 1) / 2"),
+]),
+("list", "Procedures (§34.3)", [
+ "Keep the maximum Legendre order used for uncertainties as small as possible.",
+ "Where shape and magnitude are correlated (e.g. n–p scattering), the integrated cross-section covariances belong in File 33 and are not repeated: sub-subsections with L = L1 = 0 hold null components, keeping the rule that components from different files add.",
+ "With shape–magnitude correlation, an absorption MT may appear in File 34 with L = 0 only.",
+]),
+("table", "LB patterns available here (defined in File 33)", ["LB", "Meaning"], [
+ ["0", "absolute, correlated within each energy interval"],
+ ["1", "relative, correlated within each energy interval"],
+ ["2", "relative, fully correlated across intervals"],
+ ["5", "relative matrix on one energy grid (LS symmetric flag)"],
+ ["6", "relative rectangular matrix, different row and column grids"],
+]),
+],
+)

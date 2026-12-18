@@ -1,0 +1,8 @@
+{
+  "name": "endf-poster-build",
+  "private": true,
+  "description": "Node dependency for the poster build: KaTeX typesets the equations.",
+  "dependencies": {
+    "katex": "0.16.47"
+  }
+}

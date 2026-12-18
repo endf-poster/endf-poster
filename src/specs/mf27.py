@@ -1,0 +1,63 @@
+SPEC = dict(
+mf=27, family="at", chapter="27", pages="223–226",
+title="Atomic form factors and scattering functions",
+purpose="Photon scattering off the electron cloud, stored compactly as the incoherent scattering function S(x,Z), the coherent form factor F(x,Z) and the anomalous scattering factors F′(E), F″(E), from which differential and integrated scattering cross sections are computed.",
+chips=[("Incoherent", "S(x,Z), MT=504"), ("Coherent", "F(x,Z), MT=502"), ("Anomalous", "F″ MT=505 · F′ MT=506"), ("Variable x", "inverse Ångströms"), ("Record", "HEAD · TAB1 · SEND"), ("Range", "as in File 23")],
+blocks=[
+("text", "Why scattering functions", [
+ "ENDF normally stores angular data as probability per unit cosine or as Legendre coefficients; neither suits photons. Instead File 27 tabulates the incoherent scattering function and the coherent form factor; codes generate cross sections and angular distributions from these small tables and the Klein–Nishina and Thomson formulas.",
+ "Incoherent and coherent data should always be given this way, whether or not distributions are also included in File 6.",
+]),
+("formula", "Incoherent (Compton) scattering", [
+ ("Double-differential (eq. 27.1)", "d<sup>2</sup>σ<sub>incoh</sub>/dµdE′ = (dσ<sub>incoh</sub>/dµ) δ(E′ − E′(E,µ))"),
+ ("Differential (eq. 27.2)", "dσ<sub>incoh</sub>/dµ = S(x,Z) dσ<sub>KN</sub>/dµ"),
+ ("Klein–Nishina (eq. 27.3)", "dσ<sub>KN</sub>/dµ = πr<sub>e</sub><sup>2</sup> (k′/k)<sup>2</sup> [1 + µ<sup>2</sup> + kk′(1 − µ)<sup>2</sup>]"),
+ ("Scattered energy", "k′ = E′/m<sub>e</sub>c<sup>2</sup> = k / (1 + k(1 − µ)),  k = E/m<sub>e</sub>c<sup>2</sup>"),
+ ("Momentum variable (eq. 27.4)", "x = (E/hc) sin(θ/2) = (E/hc) [(1 − µ)/2]<sup>1/2</sup>  (Å<sup>−1</sup>)"),
+ ("Limits of S", "S(0,Z) = 0;  S → Z for large x"),
+ ("Recoil momentum (eqs. 27.5–27.6)", "q = k′ [1 + (k/k′)<sup>2</sup> − 2µ(k/k′)]<sup>1/2</sup> (units m<sub>e</sub>c); for coherent, small θ: q = k[2(1−µ)]<sup>1/2</sup> = 2hx/m<sub>e</sub>c"),
+]),
+("formula", "Coherent (Rayleigh) scattering", [
+ ("Double-differential (eq. 27.7)", "d<sup>2</sup>σ<sub>coh</sub>/dµdE′ = (dσ<sub>coh</sub>/dµ) δ(E′ − E)"),
+ ("Differential (eq. 27.8)", "dσ<sub>coh</sub>/dµ = (dσ<sub>T</sub>/dµ) {[F(x,Z) + F′(E)]<sup>2</sup> + F″(E)<sup>2</sup>}"),
+ ("Thomson (eq. 27.9)", "dσ<sub>T</sub>/dµ = πr<sub>e</sub><sup>2</sup> (1 + µ<sup>2</sup>)"),
+ ("Limits of F", "F(0,Z) → Z;  F → 0 at high x"),
+ ("Anomalous factors", "F′ real and F″ imaginary parts; isotropic; approach zero smoothly at 1.0 MeV and may be taken as zero above"),
+]),
+("defs", "Symbols", [
+ ("re", "classical electron radius e<sup>2</sup>/m<sub>e</sub>c<sup>2</sup>"),
+ ("k, k′", "incident and scattered photon energies in electron rest-mass units"),
+ ("E, E′", "incident and scattered photon energies"),
+ ("µ", "cos θ of the scattered photon"),
+ ("x", "momentum-transfer variable, Å<sup>−1</sup>"),
+ ("Z", "atomic number, entered in floating point"),
+]),
+("struct", "Formats", "Like Files 3 and 23. H(x,Z) stands for F(x,Z) or S(x,Z).", [
+ "## form factor or scattering function",
+ "[MAT, 27, MT/ ZA, AWR, 0, 0, 0, 0]HEAD",
+ "[MAT, 27, MT/ 0.0, Z, 0, 0, NR, NP/ xint/ H(x,Z)]TAB1",
+ "[MAT, 27, 0/ 0.0, 0.0, 0, 0, 0, 0]SEND",
+ "## anomalous scattering factors",
+ "[MAT, 27, MT/ ZA, AWR, 0, 0, 0, 0]HEAD",
+ "[MAT, 27, MT/ 0.0, Z, 0, 0, NR, NP/ Eint/ F(E)]TAB1",
+ "[MAT, 27, 0/ 0.0, 0.0, 0, 0, 0, 0]SEND",
+]),
+("table", "Sections (MT, Appendix B)", ["MT", "Quantity"], [
+ ["502", "coherent scattering: form factor F(x,Z)"],
+ ["504", "incoherent scattering: scattering function S(x,Z)"],
+ ["505", "imaginary anomalous scattering factor F″(E)"],
+ ["506", "real anomalous scattering factor F′(E)"],
+]),
+("olist", "Procedures (§27.3)", [
+ "Give H(x,Z) over the whole energy range for which integrated coherent and incoherent cross sections are in File 23, even where values are 0.0 or Z over most of the higher range.",
+ "Enter Z in floating-point format.",
+]),
+("list", "References (chapter 27)", [
+ "O. Klein, Y. Nishina, Z. Phys. 52, 853 (1929).",
+ "J.H. Hubbell et al., J. Phys. Chem. Ref. Data 4, 471 (1975).",
+ "L. Kissel et al., Acta Cryst. A51, 271 (1995).",
+ "D.E. Cullen, J.H. Hubbell, L. Kissel, EPDL97, UCRL-LR-50400 Vol. 6 Rev. 5 (1997).",
+ "D.E. Cullen, SCATMAN, UCRL-ID-103422 (1989).",
+]),
+],
+)
