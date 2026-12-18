@@ -3,12 +3,12 @@ ENDF-6 format posters
 
 Contents
 --------
-`1 Overview poster/`   How an ENDF file is organized, 72 x 48 in (SVG, PDF, 150 dpi PNG)
-`2 TAB1 chart/`        TAB1 interpolation-regions chart (SVG, PDF, PNG)
-`3 MF posters/`        One 72 x 48 in poster per file type (26 posters: MF 1-10, 12-15, 23,
+- `1 Overview poster/`   How an ENDF file is organized, 72 x 48 in (SVG, PDF, 150 dpi PNG)
+- `2 TAB1 chart/`        TAB1 interpolation-regions chart (SVG, PDF, PNG)
+- `3 MF posters/`        One 72 x 48 in poster per file type (26 posters: MF 1-10, 12-15, 23,
                        26-28, 30-35, 39, 40) as SVG, PDF and 150 dpi PNG, plus all 26 in one
                        multi-page PDF
-`Fonts/`               IBM Plex Sans and IBM Plex Mono (TTF) with their licence;
+- `Fonts/`               IBM Plex Sans and IBM Plex Mono (TTF) with their licence;
                       Fonts/KaTeX/: the KaTeX math fonts (TTF) with their licence
 
 All text in the SVG and PDF files is live, editable text. Prose is set in IBM Plex; equations
