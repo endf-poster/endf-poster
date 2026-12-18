@@ -18,6 +18,10 @@ embed the fonts so they display correctly in web browsers.
 
 For plotting, use the PDF files (vector, 72 x 48 in page size).
 
+> [!CAUTION]
+> All posters are generate by Claude AI and are being reviewed for accuracy. If you find any mistake, please create an [issue](https://github.com/endf-poster/endf-poster/issues) to report it so it may be fixed.
+
+
 ![](1%20Overview%20poster/ENDF-6%20poster%2072x48in%20preview.png)
 
 ## License
